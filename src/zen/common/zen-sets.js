@@ -137,6 +137,9 @@ document.addEventListener(
           case 'cmd_zenVimNavigateDown':
             gZenVimNavigation.navigateDown();
             break;
+          case 'cmd_zenVimActivateElement':
+            gZenVimNavigation.activateCurrentElement();
+            break;
           default:
             gZenGlanceManager.handleMainCommandSet(event);
             if (event.target.id.startsWith('cmd_zenWorkspaceSwitch')) {

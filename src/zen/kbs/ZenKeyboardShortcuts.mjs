@@ -810,6 +810,19 @@ class nsZenKeyboardShortcutsLoader {
       )
     );
 
+    // Enter to activate selected element in vim mode
+    newShortcutList.push(
+      new KeyShortcut(
+        'zen-vim-activate-element',
+        '',
+        'VK_RETURN',
+        ZEN_OTHER_SHORTCUTS_GROUP,
+        nsKeyShortcutModifiers.fromObject({}),
+        'cmd_zenVimActivateElement',
+        'zen-vim-activate-element-shortcut'
+      )
+    );
+
     return newShortcutList;
   }
 
@@ -840,7 +853,7 @@ class nsZenKeyboardShortcutsLoader {
 }
 
 class nsZenKeyboardShortcutsVersioner {
-  static LATEST_KBS_VERSION = 11;
+  static LATEST_KBS_VERSION = 12;
 
   constructor() {}
 
@@ -1117,6 +1130,45 @@ class nsZenKeyboardShortcutsVersioner {
         )
       );
     }
+
+    if (version < 12) {
+      // Migrate from version 11 to 12
+      // Add vim-like navigation shortcuts
+      data.push(
+        new KeyShortcut(
+          'zen-vim-navigate-up',
+          'K',
+          '',
+          ZEN_OTHER_SHORTCUTS_GROUP,
+          nsKeyShortcutModifiers.fromObject({ control: true }),
+          'cmd_zenVimNavigateUp',
+          'zen-vim-navigate-up-shortcut'
+        )
+      );
+      data.push(
+        new KeyShortcut(
+          'zen-vim-navigate-down',
+          'J',
+          '',
+          ZEN_OTHER_SHORTCUTS_GROUP,
+          nsKeyShortcutModifiers.fromObject({ control: true }),
+          'cmd_zenVimNavigateDown',
+          'zen-vim-navigate-down-shortcut'
+        )
+      );
+      data.push(
+        new KeyShortcut(
+          'zen-vim-activate-element',
+          '',
+          'VK_RETURN',
+          ZEN_OTHER_SHORTCUTS_GROUP,
+          nsKeyShortcutModifiers.fromObject({}),
+          'cmd_zenVimActivateElement',
+          'zen-vim-activate-element-shortcut'
+        )
+      );
+    }
+
     return data;
   }
 }

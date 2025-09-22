@@ -302,3 +302,8 @@ zen-devtools-toggle-performance-shortcut = Toggle Performance
 zen-devtools-toggle-storage-shortcut = Toggle Storage
 zen-devtools-toggle-dom-shortcut = Toggle DOM
 zen-devtools-toggle-accessibility-shortcut = Toggle Accessibility
+
+# Vim-like navigation shortcuts
+zen-vim-navigate-up-shortcut = Vim Navigate Up
+zen-vim-navigate-down-shortcut = Vim Navigate Down
+zen-vim-activate-element-shortcut = Vim Activate Element
