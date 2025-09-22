@@ -786,6 +786,30 @@ class nsZenKeyboardShortcutsLoader {
       )
     );
 
+    // Vim-like navigation shortcuts
+    newShortcutList.push(
+      new KeyShortcut(
+        'zen-vim-navigate-up',
+        'K',
+        '',
+        ZEN_OTHER_SHORTCUTS_GROUP,
+        nsKeyShortcutModifiers.fromObject({ control: true }),
+        'cmd_zenVimNavigateUp',
+        'zen-vim-navigate-up-shortcut'
+      )
+    );
+    newShortcutList.push(
+      new KeyShortcut(
+        'zen-vim-navigate-down',
+        'J',
+        '',
+        ZEN_OTHER_SHORTCUTS_GROUP,
+        nsKeyShortcutModifiers.fromObject({ control: true }),
+        'cmd_zenVimNavigateDown',
+        'zen-vim-navigate-down-shortcut'
+      )
+    );
+
     return newShortcutList;
   }
 

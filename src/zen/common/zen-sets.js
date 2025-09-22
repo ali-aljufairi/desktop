@@ -131,6 +131,12 @@ document.addEventListener(
             }
             break;
           }
+          case 'cmd_zenVimNavigateUp':
+            gZenVimNavigation.navigateUp();
+            break;
+          case 'cmd_zenVimNavigateDown':
+            gZenVimNavigation.navigateDown();
+            break;
           default:
             gZenGlanceManager.handleMainCommandSet(event);
             if (event.target.id.startsWith('cmd_zenWorkspaceSwitch')) {
